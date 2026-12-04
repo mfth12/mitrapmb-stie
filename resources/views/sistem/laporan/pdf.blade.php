@@ -88,6 +88,7 @@
         <th>Email</th>
         <th>No HP</th>
         <th>Prodi</th>
+        <th>Jalur</th>
         <th>Th./Gel.</th>
         {{-- <th>Status</th> --}}
         <th>Mitra</th>
@@ -102,6 +103,7 @@
           <td>{{ Str::limit('**' . substr($item->email, 2), 15, '..') }}</td>
           <td>{{ $item->nomor_hp }}</td>
           <td style="white-space: nowrap;">S1-{{ $item->prodi_nama }}</td>
+          <td>{{ $item->jalur_masuk_label }}</td>
           <td>{{ $item->tahun }}/{{ $item->gelombang }}</td>
           {{-- <td>{{ ucfirst($item->status) }}</td> --}}
           <td>{{ $item->mitra->name ?? '-' }}</td>
@@ -109,7 +111,7 @@
         </tr>
       @empty
         <tr>
-          <td colspan="9" class="text-center">Tidak ada data</td>
+          <td colspan="10" class="text-center">Tidak ada data</td>
         </tr>
       @endforelse
     </tbody>

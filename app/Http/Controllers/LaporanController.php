@@ -180,7 +180,8 @@ class LaporanController extends Controller
       })
       ->addColumn('prodi', function ($row) {
         return '<div class="font-weight-medium">S1-' . $row->prodi_nama . '</div>
-                <div class="text-muted small">Kelas: ' . $row->nama_kelas . '</div>';
+                <div class="text-muted small">Kelas: ' . $row->nama_kelas . '</div>
+                <div class="text-muted small">Jalur: ' . e($row->jalur_masuk_label) . '</div>';
       })
       ->addColumn('akademik', function ($row) {
         return '<div class="font-weight-medium">' . $row->tahun . '/' . $row->gelombang . '</div>

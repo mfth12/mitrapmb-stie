@@ -121,7 +121,7 @@ class SiakadService
   {
     try {
       $response = Http::timeout($this->timeout)
-        ->post($this->baseUrl . '/api/v2/calon-mahasiswa/mitra', [
+        ->post($this->baseUrl . '/api/v2/calon-mahasiswa/agen', [
           'tahun' => $tahun,
           'sumber' => 'A', // Sesuai spek
           'referensi' => $referensi, // ID Mitra

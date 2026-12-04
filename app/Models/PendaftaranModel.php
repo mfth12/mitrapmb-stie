@@ -26,6 +26,7 @@ class PendaftaranModel extends Model
         'gelombang',
         'biaya',
         'kelas',
+        'jalur_masuk',
         'nama_lengkap',
         'email',
         'nomor_hp',
@@ -212,5 +213,59 @@ class PendaftaranModel extends Model
         return [
             '1002', // D III Akuntansi
         ];
+    }
+
+    /**
+     * Kode jalur masuk yang diterima API dash PMB.
+     */
+    public static function daftarJalurMasuk(): array
+    {
+        return [
+            'reguler' => 'Reguler',
+            'prestasi' => 'Prestasi',
+            'lingkarkmps' => 'Lingkar Kampus',
+            'pindahan' => 'Pindahan',
+            'rpl' => 'RPL',
+        ];
+    }
+
+    /**
+     * Berkas tambahan yang disiapkan calon, diunggah di dash PMB.
+     */
+    public static function berkasJalurSemua(): array
+    {
+        return [
+            'reguler' => [],
+            'prestasi' => ['Rapor', 'Sertifikat'],
+            'lingkarkmps' => ['Surat keterangan domisili'],
+            'pindahan' => ['Surat keterangan pindah', 'Transkrip nilai'],
+            'rpl' => ['Berkas pendukung RPL'],
+        ];
+    }
+
+    public function getJalurMasukLabelAttribute(): string
+    {
+        if (!$this->jalur_masuk) {
+            return '—';
+        }
+
+        return self::daftarJalurMasuk()[$this->jalur_masuk] ?? $this->jalur_masuk;
+    }
+
+    /**
+     * Isi data dari respons register atau detail calon.
+     */
+    public function ringkasanApi(): array
+    {
+        $raw = $this->response_data;
+        if (!is_array($raw)) {
+            return [];
+        }
+
+        if (isset($raw['data']) && is_array($raw['data'])) {
+            return $raw['data'];
+        }
+
+        return $raw;
     }
 }

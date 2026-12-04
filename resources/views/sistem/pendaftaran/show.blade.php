@@ -93,6 +93,13 @@
 
               <div class="row">
                 <div class="col-md-6 mt-3">
+                  <strong>Jalur Masuk:</strong><br>
+                  {{ $pendaftaran->jalur_masuk_label }}
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6 mt-3">
                   <strong>Tahun Akademik:</strong><br>
                   {{ $pendaftaran->tahun }}/{{ $pendaftaran->tahun + 1 }} - Gel. {{ $pendaftaran->gelombang }}
                 </div>
@@ -107,6 +114,59 @@
           </div>
 
 
+
+          @if ($pendaftaran->id_calon_mahasiswa)
+            @php
+              $api = $pendaftaran->ringkasanApi();
+              $adaBayar = array_key_exists('sudah_bayar_pendaftaran', $api);
+              $adaFormulir = array_key_exists('boleh_isi_formulir', $api);
+              $adaDaftarUlang = array_key_exists('boleh_registrasi_ulang', $api);
+            @endphp
+            <div class="card mt-4">
+              <div class="card-header">
+                <h3 class="card-title">
+                  <i class="ti ti-list-check fs-2 me-2 text-azure"></i>
+                  Status di PMB
+                </h3>
+              </div>
+              <div class="card-body">
+                <div class="mb-3">
+                  <strong>Jalur masuk:</strong><br>
+                  {{ $pendaftaran->jalur_masuk_label }}
+                </div>
+                <div class="mb-3">
+                  <strong>Pembayaran formulir:</strong><br>
+                  @if (!$adaBayar)
+                    Belum ada data. Sinkronkan untuk memperbarui.
+                  @elseif ($api['sudah_bayar_pendaftaran'])
+                    Lunas
+                  @else
+                    Belum lunas
+                  @endif
+                </div>
+                <div class="mb-3">
+                  <strong>Boleh isi formulir:</strong><br>
+                  @if (!$adaFormulir)
+                    Belum ada data. Sinkronkan untuk memperbarui.
+                  @elseif ($api['boleh_isi_formulir'])
+                    Ya
+                  @else
+                    Belum
+                  @endif
+                </div>
+                <div class="mb-0">
+                  <strong>Boleh registrasi ulang:</strong><br>
+                  @if (!$adaDaftarUlang)
+                    Belum ada data. Sinkronkan untuk memperbarui.
+                  @elseif ($api['boleh_registrasi_ulang'])
+                    Ya
+                  @else
+                    Belum
+                  @endif
+                </div>
+              </div>
+            </div>
+          @endif
 
           {{-- CARD: Kredensial PMB SIAKAD2 --}}
           @if ($pendaftaran->id_calon_mahasiswa)

@@ -10,7 +10,7 @@
 @if (session('error'))
   <script>
     document.addEventListener('DOMContentLoaded', function() {
-      showError('{{ session('error') }}');
+      showError({!! json_encode(session('error')) !!});
     });
   </script>
 @endif

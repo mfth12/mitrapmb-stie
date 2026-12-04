@@ -92,7 +92,8 @@ class PendaftaranController extends Controller
       })
       ->addColumn('prodi', function ($row) {
         return '<div class="font-weight-medium">S1-' . $row->prodi_nama . '</div>
-                <div class="text-muted small">Kelas: ' . $row->nama_kelas . '</div>';
+                <div class="text-muted small">Kelas: ' . $row->nama_kelas . '</div>
+                <div class="text-muted small">Jalur: ' . e($row->jalur_masuk_label) . '</div>';
       })
       ->addColumn('akademik', function ($row) {
         return '<div class="font-weight-medium">' . $row->tahun . '/' . $row->tahun + 1  . '</div>
@@ -211,11 +212,23 @@ class PendaftaranController extends Controller
       ]);
     }
 
+    $jalurDariApi = $infoPendaftaran['data']['jalur_masuk'] ?? [];
+    $jalurLokal = PendaftaranModel::daftarJalurMasuk();
+    $jalurMasuk = $jalurLokal;
+    if (is_array($jalurDariApi) && $jalurDariApi !== []) {
+      $cocok = array_intersect_key($jalurDariApi, $jalurLokal);
+      if ($cocok !== []) {
+        $jalurMasuk = $cocok;
+      }
+    }
+
     return view('sistem.pendaftaran.create', [
       'title' => 'Buat Pendaftaran',
       'prodi' => $infoPendaftaran['data']['prodi'] ?? [],
       'jadwal' => $infoPendaftaran['data']['jadwal'] ?? null,
-      'kelasList' => $kelasList
+      'kelasList' => $kelasList,
+      'jalurMasuk' => $jalurMasuk,
+      'berkasJalur' => PendaftaranModel::berkasJalurSemua(),
     ]);
   }
 
@@ -257,20 +270,20 @@ class PendaftaranController extends Controller
         'hp' => $request->nomor_hp,
         'hp2' => $request->nomor_hp2,
         'password' => $request->password,
+        'jalur_masuk' => $request->jalur_masuk,
         'mitra_id' => auth()->user()->username,
         'mitra_nama' => auth()->user()->name,
-        'mitra_asalsma' => auth()->user()->asal_sekolah,
+        'mitra_asalsma' => (string) (auth()->user()->asal_sekolah ?? ''),
       ];
 
       // Kirim ke PMB SIAKAD2
       $response = $this->siakadService->registerCalonMahasiswa($dataSiakad);
 
       if (!$response['success']) {
-        // Simpan sebagai pendaftaran gagal - TAMBAHKAN password_text
-        $pendaftaran = PendaftaranModel::create([
-          'user_id' => null, // Belum ada user
+        PendaftaranModel::create([
+          'user_id' => null,
           'mitra_id' => auth()->id(),
-          'id_calon_mahasiswa' => '',
+          'id_calon_mahasiswa' => null,
           'username_siakad' => '',
           'no_transaksi' => '',
           'prodi_id' => $request->prodi_id,
@@ -279,18 +292,19 @@ class PendaftaranController extends Controller
           'gelombang' => $jadwal['GELOMBANG'],
           'biaya' => $biaya_daftar,
           'kelas' => $request->kelas,
+          'jalur_masuk' => $request->jalur_masuk,
           'nama_lengkap' => $request->nama_lengkap,
           'email' => $request->email,
           'nomor_hp' => $request->nomor_hp,
           'nomor_hp2' => $request->nomor_hp2,
-          'password_text' => $request->password, // SIMPAN PASSWORD PLAIN TEXT
+          'password_text' => $request->password,
           'status' => 'failed',
-          'keterangan' => $response['message'] ?? 'Gagal terhubung ke PMB SIAKAD2',
+          'keterangan' => $this->pesanGagalApi($response),
           'response_data' => $response,
         ]);
 
-        // return back()->withInput()->with('error', 'Pendaftaran gagal: ' . ($response['message'] ?? 'Terjadi kesalahan'));
-        return redirect()->route('pendaftaran.index')->with('error', 'Proses pendaftaran gagal: ' . ($response['message'] ?? 'Terjadi kesalahan fatal'));
+        return back()->withInput()
+          ->with('error', 'Pendaftaran gagal: ' . $this->pesanGagalApi($response));
       }
 
       if ($jadwal['GELOMBANG'] == 1) {
@@ -315,6 +329,7 @@ class PendaftaranController extends Controller
         'gelombang' => $jadwal['GELOMBANG'],
         'biaya' => $response['data']['total_biaya'],
         'kelas' => $request->kelas,
+        'jalur_masuk' => $response['data']['jalur_masuk'] ?? $request->jalur_masuk,
         'nama_lengkap' => $response['data']['nama'],
         'email' => $response['data']['email'],
         'nomor_hp' => $request->nomor_hp,
@@ -619,12 +634,11 @@ class PendaftaranController extends Controller
         'tahun' => $apiData['tahun'],
         'gelombang' => $apiData['gelombang'],
         'kelas' => $apiData['kelas'],
+        'jalur_masuk' => $apiData['jalur_masuk'] ?? $pendaftaran->jalur_masuk,
         'no_transaksi' => $apiData['transaksi_pendaftaran']['no_transaksi'], // Contoh, sesuaikan
         'biaya' => $apiData['transaksi_pendaftaran']['total_biaya'], // Contoh, sesuaikan
-        'status' => 'synced', // Gunakan fungsi mapping
-        // 'status' => $this->mapStatusApiToLokal($apiData['status_calon_mahasiswa']), // Gunakan fungsi mapping
-        // 'keterangan' => 'Hasil sinkronisasi dari SIAKAD2',
-        // 'response_data' => $apiData, // Simpan seluruh data dari API
+        'status' => 'synced',
+        'response_data' => $apiData,
         'synced_at' => now(),
         // Tambahkan field lain yang ingin disinkronkan berdasarkan struktur $apiData
       ]);
@@ -696,6 +710,7 @@ class PendaftaranController extends Controller
         'gelombang' => $apiData['gelombang'],
         'biaya' => $apiData['transaksi_pendaftaran']['total_biaya'] ?? 0, // Ambil dari data transaksi di API
         'kelas' => $apiData['kelas'],
+        'jalur_masuk' => $apiData['jalur_masuk'] ?? null,
         'nama_lengkap' => $apiData['nama'],
         'email' => $apiData['email'],
         'nomor_hp' => $apiData['user']['nomor_hp'] ?? null, // Ambil dari data user di API
@@ -718,6 +733,28 @@ class PendaftaranController extends Controller
         'message' => 'Terjadi kesalahan saat menambahkan data baru: ' . $e->getMessage()
       ], 500);
     }
+  }
+
+  private function pesanGagalApi(array $response): string
+  {
+    $pesan = $response['message'] ?? 'Gagal terhubung ke PMB SIAKAD2';
+    $errors = $response['errors'] ?? [];
+    if (!is_array($errors) || $errors === []) {
+      return $pesan;
+    }
+
+    $detail = [];
+    foreach ($errors as $messages) {
+      foreach ((array) $messages as $message) {
+        $detail[] = $message;
+      }
+    }
+
+    if ($detail === []) {
+      return $pesan;
+    }
+
+    return $pesan . ' ' . implode(' ', $detail);
   }
 
   // Fungsi bantu untuk mapping status dari API ke status lokal

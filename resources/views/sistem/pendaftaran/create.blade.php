@@ -147,6 +147,27 @@
                   </div>
 
                   <div class="row">
+                    <div class="col-lg-6">
+                      <div class="mb-3">
+                        <label class="form-label required">Jalur Masuk</label>
+                        <select name="jalur_masuk" id="selectJalur"
+                          class="form-select @error('jalur_masuk') is-invalid @enderror" required>
+                          @foreach ($jalurMasuk as $kode => $label)
+                            <option value="{{ $kode }}"
+                              {{ old('jalur_masuk', 'reguler') == $kode ? 'selected' : '' }}>
+                              {{ $label }}
+                            </option>
+                          @endforeach
+                        </select>
+                        @error('jalur_masuk')
+                          <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                        <small class="text-muted d-block mt-1" id="catatanBerkasJalur"></small>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row">
                     <div class="col-12">
                       <div class="mb-3">
                         <label class="form-label required">Nama Lengkap</label>
@@ -292,6 +313,27 @@
       }
 
       // Dynamic registration fee updates based on selected class
+      const berkasJalur = @json($berkasJalur ?? []);
+      const selectJalur = document.getElementById('selectJalur');
+      const catatanBerkas = document.getElementById('catatanBerkasJalur');
+
+      function tampilkanBerkasJalur() {
+        if (!selectJalur || !catatanBerkas) {
+          return;
+        }
+        const daftar = berkasJalur[selectJalur.value] || [];
+        if (!daftar.length) {
+          catatanBerkas.textContent = 'Jalur ini tidak menambah berkas. Calon tetap mengunggah pas foto dan kartu keluarga di PMB.';
+          return;
+        }
+        catatanBerkas.textContent = 'Berkas tambahan yang disiapkan calon, diunggah di PMB: ' + daftar.join(', ') + '.';
+      }
+
+      if (selectJalur) {
+        tampilkanBerkasJalur();
+        selectJalur.addEventListener('change', tampilkanBerkasJalur);
+      }
+
       const selectKelas = document.getElementById('selectKelas');
       const biayaDaftarText = document.getElementById('biayaDaftarText');
       const diskonText = document.getElementById('diskonText');

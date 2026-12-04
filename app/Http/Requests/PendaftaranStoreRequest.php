@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\PendaftaranModel;
 use Illuminate\Foundation\Http\FormRequest;
 
 class PendaftaranStoreRequest extends FormRequest
@@ -16,6 +17,7 @@ class PendaftaranStoreRequest extends FormRequest
     return [
       'prodi_id' => 'required|string|max:10',
       'kelas' => 'required|string|in:0,1,2,3,5',
+      'jalur_masuk' => 'required|string|in:' . implode(',', array_keys(PendaftaranModel::daftarJalurMasuk())),
       'nama_lengkap' => 'required|string|max:255',
       'email' => 'required|email',
       // 'nomor_hp' => 'required|string|max:20',
@@ -42,6 +44,8 @@ class PendaftaranStoreRequest extends FormRequest
     return [
       'prodi_id.required' => 'Program studi wajib dipilih.',
       'kelas.required' => 'Kelas wajib dipilih.',
+      'jalur_masuk.required' => 'Jalur masuk wajib dipilih.',
+      'jalur_masuk.in' => 'Jalur masuk tidak dikenal.',
       'nama_lengkap.required' => 'Nama lengkap wajib diisi.',
       'email.required' => 'Email wajib diisi.',
       // 'email.unique' => 'Email sudah digunakan.',
