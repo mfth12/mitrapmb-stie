@@ -199,14 +199,14 @@ class PendaftaranController extends Controller
    */
   public function create(): View
   {
-    // Ambil info prodi dan jadwal dari PMB SIAKAD2
+    // Ambil info prodi dan jadwal dari Dash PMB
     $infoPendaftaran = $this->siakadService->getInfoPendaftaran();
     $kelasList = PendaftaranModel::daftarKelas();
 
     if (!$infoPendaftaran['success']) {
       return view('sistem.pendaftaran.create', [
         'title' => 'Buat Pendaftaran',
-        'error' => $infoPendaftaran['message'] ?? 'Gagal mengambil data dari PMB SIAKAD2',
+        'error' => $infoPendaftaran['message'] ?? 'Gagal mengambil data dari Dash PMB',
         'prodi' => [],
         'jadwal' => null,
       ]);
@@ -258,7 +258,7 @@ class PendaftaranController extends Controller
         $biaya_daftar = $jadwal['BIAYA'];
       }
 
-      // Data untuk dikirim ke PMB SIAKAD2
+      // Data untuk dikirim ke Dash PMB
       $dataSiakad = [
         'prodi_id' => $request->prodi_id,
         'tahun' => $jadwal['TAHUN'],
@@ -276,7 +276,7 @@ class PendaftaranController extends Controller
         'mitra_asalsma' => (string) (auth()->user()->asal_sekolah ?? ''),
       ];
 
-      // Kirim ke PMB SIAKAD2
+      // Kirim ke Dash PMB
       $response = $this->siakadService->registerCalonMahasiswa($dataSiakad);
 
       if (!$response['success']) {
@@ -421,7 +421,7 @@ class PendaftaranController extends Controller
   }
 
   /**
-   * Proses sinkronisasi data pendaftaran dari PMB SIAKAD2
+   * Proses sinkronisasi data pendaftaran dari Dash PMB
    */
   public function sync(Request $request): JsonResponse
   {
@@ -437,7 +437,7 @@ class PendaftaranController extends Controller
         ], 400);
       }
 
-      // 1. Ambil data terbaru dari PMB SIAKAD2 untuk mitra ini
+      // 1. Ambil data terbaru dari Dash PMB untuk mitra ini
       if ($user->hasRole('mitra')) {
         $apiResponse = $this->siakadService->getCalonMahasiswaByMitra($tahun, $mitraId);
       } elseif ($user->hasRole('superadmin')) {
@@ -447,7 +447,7 @@ class PendaftaranController extends Controller
       if (!$apiResponse['success']) {
         return response()->json([
           'success' => false,
-          'message' => $apiResponse['message'] ?? 'Gagal mengambil data dari SIAKAD2.'
+          'message' => $apiResponse['message'] ?? 'Gagal mengambil data dari Dash PMB.'
         ], 500);
       }
 
@@ -484,7 +484,7 @@ class PendaftaranController extends Controller
         if (!$localRecord) {
           // Data baru dari API, tidak ada di lokal
           $status = 'baru_dari_api';
-          $keterangan = 'Data baru dari PMB SIAKAD2.';
+          $keterangan = 'Data baru dari Dash PMB.';
         } else {
           // Data ditemukan di lokal, bandingkan
           $isMatch = true;
@@ -534,10 +534,10 @@ class PendaftaranController extends Controller
 
           if ($isMatch) {
             $status = 'sudah_sama';
-            $keterangan = 'Data ' . konfigs('NAMA_SISTEM_ALIAS') . ' sudah sinkron dengan PMB SIAKAD2.';
+            $keterangan = 'Data ' . konfigs('NAMA_SISTEM_ALIAS') . ' sudah sinkron dengan Dash PMB.';
           } else {
             $status = 'butuh_synchronisasi';
-            $keterangan = 'Data ' . konfigs('NAMA_SISTEM_ALIAS') . ' berbeda dengan PMB SIAKAD2, perlu disinkronkan.';
+            $keterangan = 'Data ' . konfigs('NAMA_SISTEM_ALIAS') . ' berbeda dengan Dash PMB, perlu disinkronkan.';
             $data_baru = $apiRecord; // Kirim data baru untuk digunakan saat sinkronisasi
           }
         }
@@ -562,7 +562,7 @@ class PendaftaranController extends Controller
             'nama' => $localRecord->nama_lengkap,
             'email' => $localRecord->email,
             'status' => 'hanya_di_lokal',
-            'keterangan' => 'Data hanya ada di ' . konfigs('NAMA_SISTEM_ALIAS') . ', tidak ditemukan di PMB SIAKAD2.',
+            'keterangan' => 'Data hanya ada di ' . konfigs('NAMA_SISTEM_ALIAS') . ', tidak ditemukan di Dash PMB.',
             'field_berbeda' => [],
             'data_baru' => null,
             'data_lokal' => $localRecord->toArray(),
@@ -585,7 +585,7 @@ class PendaftaranController extends Controller
   }
 
   /**
-   * Sinkronisasi satu data pendaftaran dari PMB SIAKAD2 berdasarkan id_calon_mahasiswa
+   * Sinkronisasi satu data pendaftaran dari Dash PMB berdasarkan id_calon_mahasiswa
    */
   public function syncOne(Request $request, string $id_calon_mahasiswa): JsonResponse
   {
@@ -610,13 +610,13 @@ class PendaftaranController extends Controller
         ], 404);
       }
 
-      // Ambil data terbaru dari PMB SIAKAD2 untuk ID calon mhs ini
+      // Ambil data terbaru dari Dash PMB untuk ID calon mhs ini
       $apiResponse = $this->siakadService->getDetailCalonMahasiswa($id_calon_mahasiswa);
 
       if (!$apiResponse['success']) {
         return response()->json([
           'success' => false,
-          'message' => $apiResponse['message'] ?? 'Gagal mengambil data dari SIAKAD2.'
+          'message' => $apiResponse['message'] ?? 'Gagal mengambil data dari Dash PMB.'
         ], 500);
       }
 
@@ -658,7 +658,7 @@ class PendaftaranController extends Controller
   }
 
   /**
-   * Menambahkan satu data pendaftaran baru dari PMB SIAKAD2 berdasarkan id_calon_mahasiswa
+   * Menambahkan satu data pendaftaran baru dari Dash PMB berdasarkan id_calon_mahasiswa
    */
   public function syncNew(Request $request, string $id_calon_mahasiswa): JsonResponse
   {
@@ -682,13 +682,13 @@ class PendaftaranController extends Controller
         ], 409); // Conflict: Sudah ada
       }
 
-      // Ambil data terbaru dari PMB SIAKAD2 untuk ID calon mhs ini
+      // Ambil data terbaru dari Dash PMB untuk ID calon mhs ini
       $apiResponse = $this->siakadService->getDetailCalonMahasiswa($id_calon_mahasiswa);
 
       if (!$apiResponse['success']) {
         return response()->json([
           'success' => false,
-          'message' => $apiResponse['message'] ?? 'Gagal mengambil data dari SIAKAD2.'
+          'message' => $apiResponse['message'] ?? 'Gagal mengambil data dari Dash PMB.'
         ], 500);
       }
 
@@ -716,7 +716,7 @@ class PendaftaranController extends Controller
         'nomor_hp' => $apiData['user']['nomor_hp'] ?? null, // Ambil dari data user di API
         'nomor_hp2' => $apiData['user']['nomor_hp2'] ?? null, // Ambil dari data user di API
         'status' => 'imported', // Gunakan fungsi mapping
-        'keterangan' => 'Data baru dari SIAKAD2 via sinkronisasi',
+        'keterangan' => 'Data baru dari Dash PMB via sinkronisasi',
         'response_data' => $apiData, // Simpan seluruh data dari API
         'synced_at' => now(),
       ]);
@@ -737,7 +737,7 @@ class PendaftaranController extends Controller
 
   private function pesanGagalApi(array $response): string
   {
-    $pesan = $response['message'] ?? 'Gagal terhubung ke PMB SIAKAD2';
+    $pesan = $response['message'] ?? 'Gagal terhubung ke Dash PMB';
     $errors = $response['errors'] ?? [];
     if (!is_array($errors) || $errors === []) {
       return $pesan;

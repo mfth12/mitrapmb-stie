@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('user_id')->nullable()->constrained('users', 'user_id')->onDelete('cascade');
             $table->foreignId('mitra_id')->constrained('users', 'user_id')->onDelete('cascade');
 
-            // Data dari PMB SIAKAD2
+            // Data dari Dash PMB
             $table->string('id_calon_mahasiswa')->unique();
             $table->string('username_siakad');
             $table->string('password_text')->nullable(); // Menyimpan password dalam plain text
@@ -38,7 +38,7 @@ return new class extends Migration
             $table->enum('status', ['pending', 'success', 'failed', 'synced', 'imported', 'removed'])->default('pending');
             $table->text('keterangan')->nullable();
 
-            // Response dari PMB SIAKAD2
+            // Response dari Dash PMB
             $table->text('response_data')->nullable();
             $table->timestamp('synced_at')->nullable();
 

@@ -216,7 +216,7 @@ class PendaftaranModel extends Model
     }
 
     /**
-     * Kode jalur masuk yang diterima API dash PMB.
+     * Kode jalur masuk yang diterima API Dash PMB.
      */
     public static function daftarJalurMasuk(): array
     {
@@ -230,7 +230,7 @@ class PendaftaranModel extends Model
     }
 
     /**
-     * Berkas tambahan yang disiapkan calon, diunggah di dash PMB.
+     * Berkas tambahan yang disiapkan calon, diunggah di Dash PMB.
      */
     public static function berkasJalurSemua(): array
     {

@@ -18,7 +18,7 @@ class SiakadService
   }
 
   /**
-   * Get info pendaftaran dari PMB SIAKAD2
+   * Get info pendaftaran dari Dash PMB
    */
   public function getInfoPendaftaran(): array
   {
@@ -35,19 +35,19 @@ class SiakadService
 
       return [
         'success' => false,
-        'message' => 'Gagal mengambil data dari PMB SIAKAD2'
+        'message' => 'Gagal mengambil data dari Dash PMB'
       ];
     } catch (Exception $e) {
       Log::error('SiakadService getInfoPendaftaran error: ' . $e->getMessage());
       return [
         'success' => false,
-        'message' => 'Tidak dapat terhubung ke PMB SIAKAD2'
+        'message' => 'Tidak dapat terhubung ke Dash PMB'
       ];
     }
   }
 
   /**
-   * Register calon mahasiswa ke PMB SIAKAD2
+   * Register calon mahasiswa ke Dash PMB
    */
   public function registerCalonMahasiswa(array $data): array
   {
@@ -74,13 +74,13 @@ class SiakadService
       Log::error('SiakadService registerCalonMahasiswa error: ' . $e->getMessage());
       return [
         'success' => false,
-        'message' => 'Tidak dapat terhubung ke PMB SIAKAD2'
+        'message' => 'Tidak dapat terhubung ke Dash PMB'
       ];
     }
   }
 
   /**
-   * Get all calon mahasiswa by tahun and referensi (mitra) dari PMB SIAKAD2
+   * Get all calon mahasiswa by tahun and referensi (mitra) dari Dash PMB
    */
   public function getCalonMahasiswaAll(string $tahun): array
   {
@@ -103,19 +103,19 @@ class SiakadService
 
       return [
         'success' => false,
-        'message' => $responseData['message'] ?? 'Gagal mengambil All data dari PMB SIAKAD2'
+        'message' => $responseData['message'] ?? 'Gagal mengambil All data dari Dash PMB'
       ];
     } catch (Exception $e) {
       Log::error('SiakadService getCalonMahasiswaByMitra error: ' . $e->getMessage());
       return [
         'success' => false,
-        'message' => 'Tidak dapat terhubung ke PMB SIAKAD2'
+        'message' => 'Tidak dapat terhubung ke Dash PMB'
       ];
     }
   }
 
   /**
-   * Get all calon mahasiswa by tahun and referensi (mitra) dari PMB SIAKAD2
+   * Get all calon mahasiswa by tahun and referensi (mitra) dari Dash PMB
    */
   public function getCalonMahasiswaByMitra(string $tahun, string $referensi): array
   {
@@ -139,19 +139,19 @@ class SiakadService
 
       return [
         'success' => false,
-        'message' => $responseData['message'] ?? 'Gagal mengambil data dari PMB SIAKAD2'
+        'message' => $responseData['message'] ?? 'Gagal mengambil data dari Dash PMB'
       ];
     } catch (Exception $e) {
       Log::error('SiakadService getCalonMahasiswaByMitra error: ' . $e->getMessage());
       return [
         'success' => false,
-        'message' => 'Tidak dapat terhubung ke PMB SIAKAD2'
+        'message' => 'Tidak dapat terhubung ke Dash PMB'
       ];
     }
   }
 
   /**
-   * Get detail calon mahasiswa by ID dari PMB SIAKAD2
+   * Get detail calon mahasiswa by ID dari Dash PMB
    */
   public function getDetailCalonMahasiswa(string $id): array
   {
@@ -171,13 +171,13 @@ class SiakadService
 
       return [
         'success' => false,
-        'message' => $responseData['message'] ?? 'Gagal mengambil data dari PMB SIAKAD2'
+        'message' => $responseData['message'] ?? 'Gagal mengambil data dari Dash PMB'
       ];
     } catch (Exception $e) {
       Log::error('SiakadService getDetailCalonMahasiswa error: ' . $e->getMessage());
       return [
         'success' => false,
-        'message' => 'Tidak dapat terhubung ke PMB SIAKAD2'
+        'message' => 'Tidak dapat terhubung ke Dash PMB'
       ];
     }
   }

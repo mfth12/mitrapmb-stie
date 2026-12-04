@@ -224,7 +224,7 @@
         <div class="modal-header">
           <h5 class="modal-title">
             <i class="ti ti-key fs-2 me-2 text-success"></i>
-            Kredensial Login PMB SIAKAD2
+            Kredensial Login Dash PMB
           </h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
@@ -236,7 +236,7 @@
               </div>
               <div>
                 <small>Berikan kredensial ini ke calon mahasiswa untuk login ke <a
-                    href="{{ env('URL_SERVICE_SIAKAD') }}/login" target="_blank">PMB SIAKAD2</a></small>
+                    href="{{ env('URL_SERVICE_SIAKAD') }}/login" target="_blank">Dash PMB</a></small>
               </div>
             </div>
           </div>

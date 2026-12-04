@@ -168,13 +168,13 @@
             </div>
           @endif
 
-          {{-- CARD: Kredensial PMB SIAKAD2 --}}
+          {{-- CARD: Kredensial Dash PMB --}}
           @if ($pendaftaran->id_calon_mahasiswa)
             <div class="card mt-4">
               <div class="card-header">
                 <h3 class="card-title">
                   <i class="ti ti-check text-success fs-2 me-2"></i>
-                  Kredensial PMB SIAKAD2
+                  Kredensial Dash PMB
                 </h3>
               </div>
               {{-- <div class="card-stamp">
@@ -213,7 +213,7 @@
                 <div class="mt-2 text-muted small">
                   <i class="ti ti-alert-triangle fs-3 me-1"></i>
                   Berikan kredensial ini ke calon mahasiswa untuk login ke <a
-                    href="{{ env('URL_SERVICE_SIAKAD') }}/login" target="_blank">PMB SIAKAD2</a>
+                    href="{{ env('URL_SERVICE_SIAKAD') }}/login" target="_blank">Dash PMB</a>
                 </div>
               </div>
             </div>
@@ -252,7 +252,7 @@
             <div class="card-header">
               <h3 class="card-title">
                 <i class="ti ti-info-circle fs-2 me-2 text-green"></i>
-                Informasi Sistem PMB
+                Informasi Dash PMB
               </h3>
             </div>
             <div class="card-body my-2">
@@ -287,13 +287,13 @@
 
 
 
-          {{-- CARD: Response PMB SIAKAD2 --}}
+          {{-- CARD: Response Dash PMB --}}
           @if ($pendaftaran->response_data && is_array($pendaftaran->response_data))
             <div class="card mt-4">
               <div class="card-header">
                 <h3 class="card-title">
                   <i class="ti ti-code fs-2 me-2 text-purple"></i>
-                  Respon PMB SIAKAD2
+                  Respon Dash PMB
                 </h3>
               </div>
               <div class="card-body">

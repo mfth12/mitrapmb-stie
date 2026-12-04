@@ -51,7 +51,7 @@
                       <i class="ti ti-check text-success fs-2 me-2"></i>
                     </div>
                     <div>
-                      <h4 class="alert-title text-success-emphasis">Data Terkirim ke PMB SIAKAD2</h4>
+                      <h4 class="alert-title text-success-emphasis">Data Terkirim ke Dash PMB</h4>
                       <div class="text-muted">
                         ID Calon Mahasiswa: <code>{{ $pendaftaran->id_calon_mahasiswa }}</code> <br>
                         Username: <code>{{ $pendaftaran->username_siakad }}</code> <br>

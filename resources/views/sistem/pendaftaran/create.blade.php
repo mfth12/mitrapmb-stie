@@ -6,7 +6,7 @@
       <div class="row g-2 align-items-center">
         <div class="col">
           <h2 class="page-title">Buat Pendaftaran</h2>
-          <div class="page-pretitle">Daftarkan calon mahasiswa baru ke PMB SIAKAD2</div>
+          <div class="page-pretitle">Daftarkan calon mahasiswa baru ke Dash PMB</div>
         </div>
         <div class="col-auto">
           <a href="{{ route('pendaftaran.index') }}" class="btn btn-default">
@@ -255,7 +255,7 @@
                           <span class="text-default mt-0 {{ $jadwal['GELOMBANG'] == 1 && !$isKemitraan ? '' : 'd-none' }}" id="diskonText">
                             (Terpotong gratis formulir Rp 100.000)
                           </span>
-                          <small class="text-muted d-block">Biaya akan dikirim ke PMB SIAKAD2</small>
+                          <small class="text-muted d-block">Biaya akan dikirim ke Dash PMB</small>
                         </div>
                       </div>
                     </div>
@@ -269,7 +269,7 @@
                       <div>
                         <h4 class="alert-title text-warning-emphasis">Perhatian</h4>
                         <div class="text-muted">
-                          Data akan dikirim langsung ke sistem PMB SIAKAD2.
+                          Data akan dikirim langsung ke sistem Dash PMB.
                           Pastikan semua data sudah benar sebelum lanjut proses daftar.
                         </div>
                       </div>
